@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QWidget" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>语音识别 Demo</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="tabPosition">
+      <enum>QTabWidget::North</enum>
+     </property>
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="meetingPage">
+      <attribute name="title">
+       <string>实时会议</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="meetingLayout">
+       <item>
+        <layout class="QHBoxLayout" name="meeting_sourceLayout">
+         <item>
+          <widget class="QLabel" name="meeting_source_label">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="text">
+            <string>音频输入源:</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="meeting_source_combo">
+           <item>
+            <property name="text">
+             <string>麦克风</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>系统混音</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>麦克风+系统混音</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="meeting_deviceLayout">
+         <item>
+          <widget class="QLabel" name="meeting_device_label">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="text">
+            <string>选择麦克风:</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="meeting_device_combo"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="meeting_refresh_button">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="text">
+            <string>刷新设备</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTextEdit" name="meeting_text_area">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="meeting_controlLayout">
+         <item>
+          <widget class="QPushButton" name="meeting_start_button">
+           <property name="text">
+            <string>开始识别</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QPushButton" name="meeting_subtitle_btn">
+         <property name="text">
+          <string>开启桌面字幕</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="meeting_record_btn">
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+         <property name="text">
+          <string>开始录音</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="meeting_export_button">
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+         <property name="text">
+          <string>导出文本</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="filePage">
+      <attribute name="title">
+       <string>录音文件</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="fileLayout">
+       <item>
+        <widget class="QPushButton" name="btn_select_file">
+         <property name="text">
+          <string>选择音频文件</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_file_name">
+         <property name="text">
+          <string>未选择文件</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_start_recognize">
+         <property name="text">
+          <string>开始识别</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_stop_recognize">
+         <property name="text">
+          <string>停止识别</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QProgressBar" name="progress_file_recognize"/>
+       </item>
+       <item>
+        <widget class="QTextEdit" name="text_file_result">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="exportLayout">
+         <item>
+          <widget class="QPushButton" name="btn_export_txt">
+           <property name="text">
+            <string>导出文本</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_export_srt">
+           <property name="text">
+            <string>导出字幕</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

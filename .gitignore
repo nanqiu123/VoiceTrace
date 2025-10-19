@@ -1,0 +1,7 @@
+*.wav
+*.pyc
+*.txt
+build/
+dist/
+models/
+MeetAssistantDemo.spec
